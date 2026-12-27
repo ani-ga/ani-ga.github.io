@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ani Gregori Asadourian</title>
+<meta name="claude:search" content="Engineering portfolio website for a mechanical engineering and acoustics student at Tufts. Visitors filter projects, open project pages, compare room acoustics by ear, play a browser synth, run a sound wave simulation, and read an about page and resume. Minimal white layout with a coral accent. Also: personal site, student portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191513);--ink:light-dark(#231d1a,#f4ece8);--soft:light-dark(#6c615b,#b9aaa2);--line:light-dark(#ebe4e0,#3b322e);--tint:light-dark(#faf5f2,#26201d);--coral:#e8744f;--lav:light-dark(#b7a3e6,#a48fd8);--lavt:light-dark(#f5f1fd,#29233a);--lavd:light-dark(#7a5fc0,#c3b1f0);--link:light-dark(#b34725,#f5a588)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.4vw,46px);line-height:1.1}h2{font-size:23px}h3{font-size:17px;letter-spacing:0}
+p{margin:0;max-width:64ch}a{color:var(--link);text-underline-offset:3px}
+button{font:500 16px Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.w{max-width:1120px;margin:auto;padding-inline:max(20px,4vw)}.sec{padding-block:clamp(36px,5vw,60px)}.rule{border-top:1px solid var(--line)}
+.nar{max-width:680px}.soft{color:var(--soft)}.sm{font-size:15px}
+.wave{border:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M-14 7Q0 -5 14 7T42 7T70 7' fill='none' stroke='%23b7a3e6' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 28px;padding-block:14px}
+.top a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.top .me{font-weight:600}.top nav{display:flex;gap:26px}.top nav a:hover,.top [aria-current]{color:var(--link)}
+</style>
+<header class="w top"><a class="me" href="#home">Ani Gregori Asadourian</a><nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#resume">Resume</a></nav></header>
+
+<main id="v-home">
+<style>
+.hero{display:grid;gap:36px 56px;align-items:center;padding-block:clamp(24px,4vw,56px) clamp(40px,6vw,76px)}.hero p{margin-top:18px;font-size:18px}
+@media(min-width:860px){.hero{grid-template-columns:1fr 1.1fr}}
+#room{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}#room *{vector-effect:non-scaling-stroke}
+</style>
+<section class="w hero"><div><h1>Mechanical engineer and musician, working in acoustics</h1><p class="soft">I'm graduating from Tufts in May 2027 and looking for roles in architectural acoustics, audio, and mechanical engineering.</p></div>
+<div><svg id="room" viewBox="0 20 1200 410" tabindex="0" role="application" aria-label="Concert hall cross-section with sound rays. Use arrow keys to move the sound source.">
+<g id="rays" fill="none" stroke="#e8744f"></g><polygon id="hall" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><g id="seats" fill="var(--ink)"></g><circle id="src" r="13" fill="#e8744f" stroke="var(--bg)" stroke-width="3"/></svg>
+<p class="soft sm" style="margin-top:10px">Orange is direct sound and purple is reflections. Click in the hall to move the source.</p></div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 28px;margin-bottom:24px}
+.fil{display:flex;flex-wrap:wrap;gap:0 22px}.fil button{min-height:44px;padding:0;border:0;background:none;color:var(--soft)}.fil button:hover{color:var(--ink)}.fil [aria-pressed=true]{color:var(--link);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:40px 28px}
+.card{color:inherit;text-decoration:none}.card svg,.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--tint);border-radius:4px}
+.card.a svg,.big.a svg{background:var(--lavt)}.card h3{margin-top:14px}.card:hover h3{color:var(--link)}.card p{color:var(--soft);font-size:16px;line-height:1.45;margin-top:3px}.card small{display:block;font-size:14px;color:var(--soft);margin-top:6px}
+</style>
+<div class="w"><div class="wave"></div></div><section id="projects"><div class="w sec"><div class="bar"><h2>Projects</h2><div class="fil" id="fil" role="group" aria-label="Filter projects"></div></div><div id="grid"></div></div></section>
+
+<style>.two{display:grid;gap:36px 56px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}.st{display:grid;gap:22px;align-content:start}.st h2+*{margin-top:-4px}</style>
+<section class="rule"><div class="w sec two"><div class="st"><h2>Experience</h2>
+<div><h3>Building Acoustics Intern, Acentech</h3><p class="soft sm">Summer 2026</p><p>Reverberation time calculations, CadnaA and AIM modeling, and construction site visits.</p></div>
+<div><h3>Mechanical Engineering Intern, Sage Engineering Associates</h3><p class="soft sm">Summer 2025</p><p>HVAC load calculations, ductwork and piping design, and AutoCAD drawings.</p></div></div>
+<div class="st"><h2>Music</h2><div><h3>Co-Music Director, Tufts Amalgamates</h3><p class="soft sm">A cappella group</p><p>I help lead the group's music, and I arrange and sing solos too.</p></div>
+<div><h3>Principal Cellist, Tufts Chamber Orchestra</h3><p>I also sing and play cello in the Jazz Improv Ensemble and play in pit orchestras.</p></div></div></div></section>
+</main>
+
+<main id="v-project" hidden>
+<style>
+.ph{padding-block:18px 32px}.ph a{display:inline-flex;min-height:44px;align-items:center}.ph h1{margin-top:8px}.ph p{color:var(--soft);font-size:19px;margin-top:12px}
+dl.facts{display:flex;flex-wrap:wrap;gap:14px 44px;margin:26px 0 0;font-size:15px}.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:500}
+.big svg{display:block;width:100%;aspect-ratio:2/1;background:var(--tint);border-radius:4px}
+.figs{display:grid;gap:20px}@media(min-width:640px){.figs{grid-template-columns:var(--c,3fr 4fr)}}.figs figure{margin:0;display:flex;flex-direction:column}.figs img,.figs video{display:block;width:100%;flex:1;height:0;min-height:clamp(360px,48vw,560px);object-fit:cover;border-radius:4px;background:var(--tint)}.figs video{background:#000}.figs img[src$=png]{object-fit:contain;background:#fff;border:1px solid var(--line)}figcaption{color:var(--soft);font-size:15px;margin-top:8px}
+.body{max-width:680px;display:grid;gap:40px;padding-block:44px 56px}.body section{display:grid;gap:12px}.body h2{font-size:21px}.txts{display:grid;gap:16px}.wide{display:block;width:100%;border-radius:4px;border:1px solid var(--line)}
+.nums{display:flex;flex-wrap:wrap;gap:16px 44px}.nums b{display:block;font-weight:600;font-size:30px;line-height:1.2;color:var(--link)}
+.row{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}.row i{display:block;background:#f3a58a;color:#231d1a;font-style:normal;font-weight:500;padding:4px 10px;text-align:right;white-space:nowrap;border-radius:2px}.when{color:var(--soft);font-size:15px}
+.next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:26px}
+.pane{border:1px solid var(--line);border-radius:6px;padding:clamp(18px,3vw,32px);display:grid;gap:26px 40px;align-items:center}@media(min-width:860px){.pane.s{grid-template-columns:1.35fr 1fr}}
+.pic img{display:block;width:100%;aspect-ratio:160/113;border-radius:4px}.ctl{display:grid;gap:14px}
+.opts{display:grid;gap:6px}.opts button{display:flex;align-items:center;gap:12px;text-align:left;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:none}.opts [aria-pressed=true]{border-color:var(--coral);background:var(--tint)}
+.opts i{width:24px;height:4px;flex:none}.opts span{margin-left:auto;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}.opts.m [aria-pressed=false]{opacity:.5;text-decoration:line-through}
+.tr{display:flex;align-items:center;gap:14px}.go{font-weight:600;min-height:46px;min-width:92px;border:0;border-radius:4px;background:var(--coral);color:#231d1a}.tr input{flex:1}input[type=range]{height:44px;margin:0;accent-color:var(--coral)}.tr span{font-variant-numeric:tabular-nums;min-width:40px}
+.rg{display:grid;grid-template-columns:1fr auto;font-weight:500;font-size:16px}.rg input{grid-column:1/-1;width:100%}
+#w-plot{display:block;width:100%;height:auto;background:var(--tint);border-radius:4px}
+.hs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.hs button{padding:6px 0 5px;border:1px solid var(--line);border-radius:4px;background:none;font-size:13px;line-height:1.3;color:var(--soft)}.hs svg{display:block;width:100%;height:46px}.hs [aria-pressed=false]{opacity:.35}
+.keys{position:relative;display:flex;height:150px;touch-action:none;user-select:none;-webkit-user-select:none}.keys button{padding:0}.keys .k{flex:1;border:1px solid #b9aaa2;background:#fff;border-radius:0 0 4px 4px;margin-left:-1px}.keys .b{position:absolute;top:0;height:92px;width:5%;border:0;background:#231d1a;border-radius:0 0 3px 3px;transform:translateX(-50%)}.keys .on{background:var(--coral)}
+</style><div id="proj"></div></main>
+
+<main id="v-about" hidden>
+<style>.pr{display:grid;gap:18px}ul{margin:0;padding-left:20px}li{margin:6px 0}</style>
+<div class="w"><div class="nar"><div class="sec pr"><h1>About</h1><p>I'm a senior at Tufts University studying mechanical engineering, with a music engineering minor in the acoustics track. I'm a cellist, singer, and arranger as well as an engineer.</p><p>I've worked in building acoustics at Acentech and in HVAC design at Sage Engineering Associates. I'm also a teaching assistant for Architectural Acoustics and Intro to Music Engineering, and a member of Tau Beta Pi.</p><p>I'm looking for full-time work in room acoustics, music engineering, or mechanical engineering, starting after May 2027.</p></div>
+<div class="rule sec pr"><h2>Music</h2><p>I'm co-music director of the Tufts Amalgamates, an a cappella group. I also arrange for the group, sing solos, and serve as its internal business manager.</p><ul><li>Tufts Chamber Orchestra: principal cellist</li><li>Tufts Jazz Improv Ensemble: voice and cello</li><li>Torn Ticket II: pit orchestra cellist</li><li>Community Music Program: voice instructor</li></ul></div></div></div></main>
+
+<main id="v-resume" hidden>
+<style>.cv{padding-block:clamp(36px,5vw,60px);display:grid;gap:36px}.cv section{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:26px}.cv h2{font-size:21px}</style>
+<div class="w"><div class="nar cv"><h1>Resume</h1>
+<section><h2>Education</h2><div><h3>Tufts University</h3><p class="soft sm">Graduating May 2027</p><p>Mechanical Engineering major, Music Engineering minor (Acoustics track). Tau Beta Pi. Dean's List all semesters. Teaching assistant for Architectural Acoustics and Intro to Music Engineering.</p></div></section>
+<section><h2>Experience</h2><div><h3>Building Acoustics Intern, Acentech</h3><p class="soft sm">Cambridge, MA, June to August 2026</p><p>Trained in CadnaA and AIM, calculated reverberation times, and made construction administration site visits. Continuing a summer research project as an independent study: a model reverberation chamber for measuring scattering coefficients.</p></div><div><h3>Mechanical Engineering Intern, Sage Engineering Associates</h3><p class="soft sm">Albany, NY, May to August 2025</p><p>Trained in HVAC load calculations, ductwork and piping design, and AutoCAD drawings. Wrote construction specification sheets.</p></div></section>
+<section><h2>Leadership and teaching</h2><div><h3>Co-President and Vice President, Tufts ASME</h3><p class="soft sm">2023 to 2026</p><p>Organized professional and social events connecting students with professors, professionals, and alumni.</p></div><div><h3>Voice Instructor, Tufts Community Music Program</h3><p class="soft sm">2024 to 2026</p><p>Taught group a cappella classes for local children and private voice lessons.</p></div></section>
+<section><h2>Music</h2><div><h3>Co-Music Director, Tufts Amalgamates</h3><p>Also arranger, soloist, and internal business manager.</p></div><p>Principal cellist, Tufts Chamber Orchestra. Vocalist and cellist, Tufts Jazz Improv Ensemble. Pit orchestra cellist, Torn Ticket II.</p></section>
+<section><h2>Skills</h2><p><b>CAD:</b> SolidWorks, AutoCAD, Inventor, Revit, SketchUp, Onshape</p><p><b>Acoustics:</b> CATT-Acoustic, CadnaA, Pottorff AIM</p><p><b>Programming:</b> MATLAB, Python, Max/MSP</p><p><b>Audio and notation:</b> Digital Performer, Logic, Ableton, Sibelius, MuseScore</p></section></div></div></main>
+
+<footer><div class="w"><div class="wave"></div></div><div class="w bar" style="padding-block:28px;margin-bottom:0"><a href="mailto:ani.gregoriasadourian@gmail.com">ani.gregoriasadourian@gmail.com</a><a href="https://github.com/ani-ga">github.com/ani-ga</a></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Line art, 400 x 240. Replace with photos later.
+const art=(bg,s)=>`<svg viewBox="0 0 400 240" aria-hidden="true"><g fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${s}</g></svg>`;
+const circ=(x,y,r,f='none')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const A={
+chamber:art('#e8744f',`<path fill="var(--bg)" d="M110 90l110-40 90 32v96l-110 42-90-36z"/><path d="M110 90l90 34 110-42M200 124v96"/><ellipse cx="156" cy="172" rx="26" ry="11" fill="#e8744f"/><path style="stroke:var(--lavd)" d="M156 172v-52M230 140l20 26-14 22 40-14M250 166l34-30"/>`),
+hall:art('#e8744f',`<path fill="var(--bg)" d="M50 195V95l70-45h170l60 45v100z"/><path d="M50 195h300M120 50v145M290 50v145M165 50v26h80V50"/><path fill="#e8744f" d="M150 105h30v55h-30zM230 105h30v55h-30z"/><path d="M190 185q15-14 30 0M180 178q25-26 50 0M170 171q35-38 70 0"/>`),
+bike:art('#bfe3f2',circ(120,165,46,'var(--bg)')+circ(270,165,46,'var(--bg)')+`<path d="M120 165l45-75h80l25 75M165 90l35 75h-80M200 165l45-75-6-22h24M154 80h24"/><path fill="#e8744f" d="M92 68h48v34H92z"/>`+circ(70,74,13,'var(--bg)')+circ(40,52,18,'var(--bg)')+circ(48,102,9,'var(--bg)')+circ(16,84,11,'var(--bg)')),
+flora:art('#bcd98f',`<path fill="var(--bg)" d="M150 150h100l-12 66h-76z"/><path d="M160 172h80M163 188h74M200 150V70"/><path fill="#e8744f" d="M200 120q-60 0-70-52 58 0 70 52zM200 104q58-4 66-58-56 6-66 58zM200 80q-28-26-8-58 28 24 8 58z"/><path d="M200 120l-44-34M200 104l42-38"/>`),
+desk:art('#f3c9a0',`<path fill="var(--bg)" d="M70 80h260v18H70z"/><path d="M95 98v104M305 98v104M80 202h32M290 202h32M95 150h210"/><path fill="#e8744f" d="M120 52h24v28h-24z"/><path d="M144 58q14 6 0 14M260 80V60h50v20"/>`+circ(84,210,8,'var(--bg)')+circ(316,210,8,'var(--bg)')),
+robot:art('#bfe3f2',`<path fill="var(--bg)" d="M120 130h150v44H120z"/><path d="M190 130V80L90 60M190 80l66 50"/><path fill="#e8744f" d="M62 76h50v36H62z"/><path d="M90 60v16"/>`+circ(150,182,26,'var(--bg)')+circ(150,182,5)+circ(250,192,15,'var(--bg)')),
+connect:art('#e8744f',`<path fill="var(--bg)" d="M110 40h180v160H110z"/>`+[0,1,2,3,4,5,6,7,8].map(i=>circ(145+i%3*55,68+Math.floor(i/3)*52,19,i%4==0?'#e8744f':i==6?'#e8744f':'none')).join('')),
+cookie:art('#f3c9a0',`<path fill="var(--bg)" d="M150 80h110v70H150z"/><path d="M260 90h16v50h-16M150 100h-30v30h30M290 100h26v30h-26zM328 100h10v30h-10M90 115H40M40 98v34"/><path fill="#e8744f" d="M170 150h34l-10 56h-24z"/>`),
+gait:art('#bcd98f',`<path d="M50 206h300"/><path stroke-width="5" d="M196 44l34 66-22 62 34 22M196 44l-26 70-52 44 10 34"/><path stroke="#e8744f" stroke-width="5" d="M262 198v-62M250 152l12-16 12 16"/>`+[[196,44],[230,110],[208,172],[170,114],[118,158]].map(p=>circ(...p,10,'#e8744f')).join('')),
+synth:art('',[1,2,3,4,5].map((n,k)=>`<path ${k==4?'stroke="#e8744f" stroke-width="3"':'style="stroke:var(--lavd)"'} d="M60 ${k==4?192:36+k*32}${[...Array(141)].map((_,i)=>{const x=i/140*4*Math.PI;return 'L'+(60+i*2)+' '+(k==4?192-26*(Math.sin(x)+Math.sin(2*x)/2+Math.sin(3*x)/3+Math.sin(4*x)/4)/1.4:36+k*32-13/n**.5*Math.sin(n*x)).toFixed(1)}).join('')}"/>`).join('')),
+wave:art('#e8744f',`<path d="M30 150h340" stroke-dasharray="4 9"/><path stroke="var(--tint)" stroke-width="12" d="M30 150h180c40 0 38-96 70-96s30 96 70 96h20"/><path stroke="#e8744f" stroke-width="5" d="M30 150h180c40 0 38-96 70-96s30 96 70 96h20"/><path style="stroke:var(--lavd)" d="M36 150l8-26 10 58 10-84 10 104 10-116 10 108 10-82 10 56 10-32 8 14"/>`),
+bar:art('#bfe3f2',`<path fill="var(--bg)" d="M70 40h34v160H70zM296 40h34v160h-34z"/><path stroke-width="5" d="M104 92q96 44 192 0"/><path stroke-dasharray="7 9" d="M104 88h192"/><path fill="#e8744f" d="M193 126h14v46h14l-21 28-21-28h14z"/>`),
+truss:art('#e8744f',`<path d="M60 180h280L280 90l-80-40-80 40zM120 90l20 90 60-130 60 130 20-90M200 50v130"/><path fill="var(--bg)" d="M60 180l-14 24h28zM340 180l-14 24h28z"/>`+[[60,180],[340,180],[120,90],[280,90],[200,50],[140,180],[200,180],[260,180]].map(p=>circ(...p,6,'var(--bg)')).join(''))};
+// Path of one planet-gear tooth inside the ring gear: 41 and 13 teeth, repeats after 13 orbits
+A.mixer=art('#e8744f',`<circle cx="200" cy="120" r="112" fill="var(--bg)"/><path stroke-width="1" stroke="#e8744f" d="M${[...Array(1313)].map((_,i)=>{const a=i/1312*26*Math.PI,k=106/41;return (200+k*(28*Math.cos(a)+13*Math.cos(28/13*a))).toFixed(1)+' '+(120+k*(28*Math.sin(a)-13*Math.sin(28/13*a))).toFixed(1)}).join('L')}"/>`);
+const T='Team',I='Individual',C=['Acoustics and music','Mechanical','Electronics'];
+const P=[
+{id:'reverberation-chamber',f:1,art:A.chamber,t:'Model reverberation chamber',s:'A scale chamber for measuring how surfaces scatter sound.',k:I,c:[0,1],d:'Summer 2026 to present',w:'Independent study',body:[['The project','I am building a model reverberation chamber to measure scattering coefficients. It began as summer research and continues as an independent study in the music engineering department at Tufts.']]},
+{id:'remis-auralization',f:1,art:`<img src="img/remis-card.jpg" alt="Cutaway model of Remis Sculpture Court with orange and blue ceiling panels">`,player:1,t:'Remis Sculpture Court auralization',s:'Hearing acoustic treatments in a real space before they exist.',k:T,c:[0],d:'Spring 2025',w:'Architectural Acoustics',tools:'CATT-Acoustic, SketchUp',body:[['The project','Remis Sculpture Court, in the Aidekman Arts Center at Tufts, hosts everything from a cappella concerts to keynotes and receptions, so it has to support music and keep speech clear. We measured the room, modeled it, and tested two sets of treatments by ear.'],['Measuring the room','We popped a large balloon and recorded the decay from the floor and from the stairs. We also took turns listening while one of us sang or played guitar. Singing sounded full and supported, but conversation from the stairs was hard to follow.'],['The treatments','The first design hangs angled ceiling panels: varnished wood facing the audience, backed with glass fiber. The second uses curved panels and adds absorption, with heavy velour curtains on the walls and fiberglass ceiling tiles. Curtains can be opened or closed to suit the event.'],['The result','Ceiling panels alone barely changed how long sound lingers. Adding absorption cut it by about 60 percent, which makes speech much clearer.','rt'],['How we built it','We drew the room in SketchUp and gave each surface absorption and scattering values in CATT-Acoustic. The listener sits about 5 meters from a singer on stage, or from a pair of loudspeakers.']]},
+{id:'bubble-bike',f:1,art:A.bike,t:'Bubble Bike',s:'A bubble machine that keeps working while you ride.',k:T,c:[1,2],d:'Fall 2026 to present',w:'Senior Design',tools:'COMSOL, MATLAB, laser cutting',body:[['The problem','Dr. Zigs, a sustainable bubble company, needed a machine that mounts on a bike and makes bubbles on the move without sloshing, foaming, or spilling.'],['Simulation','We used a two-phase flow model in COMSOL to find how much air speed each wand size needs to form a bubble. Bigger wands need less.','chart']],nums:[['50 per second','bubbles, estimated from slow-motion video'],['1.5 to 2 cm','bubble size, below our 2 in target'],['750 g','machine weight']],after:[['What comes next','The bubble size result points to a larger 12 to 15 mm wand. The second prototype is planned to run on a dynamo, so pedaling powers it.']]},
+{id:'flora-filter',f:1,art:A.flora,t:'Flora Filter',s:'A classroom air filter disguised as a houseplant.',k:T,c:[1],d:'2022 to 2023',w:'High school engineering capstone',body:[['The project','A sustainable air filter that looks like an artificial houseplant, designed to improve classroom air quality. It combines a dual filtration design with solar panel leaves.'],['Recognition','National Finalist in the Samsung Solve for Tomorrow competition.']]},
+{id:'additive-synth',art:A.synth,synth:1,t:'Additive synth',s:'Building a saxophone, and a wah pedal, out of pure sine waves.',k:T,c:[0],w:'Intro to Music Engineering',tools:'Max/MSP, Audacity',body:[['The project','Our team of three recorded a tenor saxophone playing one note, then rebuilt its sound in Max/MSP by adding up 14 harmonics. We also designed a second synth of our own that imitates a wah pedal.'],['The saxophone','We measured the recording in Audacity and matched the level of each harmonic, then adjusted phases until the waveforms looked alike. The envelope mattered most: a steep attack, a short decay, a long sustain, and a quick release.','<img class="wide" src="img/synth-sax.jpg" alt="Max patch for the saxophone: 14 oscillators with levels, phases and envelopes">'],['The wah','A wah pedal sweeps between high and low harmonics. We copied that with opposite envelopes: harmonics 1 to 7 swell while 8 to 14 start loud and fade.','<img class="wide" src="img/synth-wah.jpg" alt="Max patch for the wah synth: low harmonics rise while high harmonics fall">'],['What I learned','The synth got close to the brightness of the real instrument, but not its breath. The recording has noise between the harmonics that 14 sine waves cannot make.']]},
+{id:'sound-wave-simulation',art:A.wave,wave:1,t:'Sound wave simulation',s:'Four numerical methods try to model one pulse. Two of them fall apart.',k:I,c:[0],d:'Fall 2025',w:'Numerical Methods',tools:'MATLAB',body:[['The question','Finite difference is a standard way to simulate sound waves. I wanted to know how three general-purpose methods compare with it: Euler, Heun, and fourth-order Runge-Kutta (RK4).'],['The approach','I derived the one-dimensional wave equation from conservation of mass, Newton\u2019s second law, and adiabatic air. Then I split it into two first-order equations so every method could solve it.'],['What I found','RK4 stayed within 0.0125 of finite difference, for a pulse of height 1, even at the largest time step I tested. Heun works only with small steps. Euler fails even with small ones, because it adds energy to the wave at every step until the solution blows up.'],['The original tool','I built the comparison as an interactive MATLAB program. The version at the top of this page runs the same equations in the browser.','<img class="wide" src="img/wave-matlab.png" alt="MATLAB window with the four solutions plotted and sliders for time and Courant number">']]},
+{id:'spinning-marble-maze',art:`<img src="img/maze-card.jpg" alt="White 3D-printed circular maze above green and yellow buttons">`,cols:'1fr 1fr',figs:[['img/maze.jpg','Circular white maze on a slanted wood stand with a green and a yellow button','The finished maze'],['video/maze.mp4','','Demo: playing the maze, then a look inside']],t:'Spinning marble maze',s:'Turn the maze with two buttons and guide the marbles out.',k:I,c:[2,1],d:'Fall 2025',w:'Electronics and Controls I',tools:'CircuitPython, KB2040, 3D printing, laser cutting',body:[['The game','Marbles start in the center of a round maze. Holding the green or yellow button spins it one way or the other, and the player works the marbles outward until they drop into the tray.'],['The electronics','I built an H-bridge from MOSFETs so one 12 V motor can turn in both directions. Voltage regulators step the supply down for the KB2040 microcontroller.','<img class="wide" src="img/maze-circuit.jpg" alt="Hand-drawn circuit: an H-bridge motor driver, voltage regulators, a KB2040 and two buttons">'],['The code','A CircuitPython state machine watches both buttons and stops the motor on release. Pulse-width modulation sets three difficulty levels, from about 18 to 50 percent of full power.']]},
+{id:'power-supply-board',art:`<img src="img/pcb-card.jpg" alt="3D view of a green circuit board with three blue capacitors and two regulators">`,cols:'4fr 3fr',figs:[['img/pcb.jpg','3D view of the finished board design with components in place','3D view in KiCad'],['img/pcb-layout.jpg','Board layout with red traces over a blue ground plane','Copper layout']],t:'Power supply circuit board',s:'One input in, two regulated voltages out.',k:I,c:[2],d:'Fall 2025',w:'Electronics and Controls I',tools:'KiCad',body:[['The project','I designed a printed circuit board that takes power from a barrel jack or a screw terminal and feeds two voltage regulators, each with its own output pins.'],['The circuit','An L7805 supplies 5 V and an LD1117V supplies the second output. Capacitors on the input and both outputs smooth the voltage.','<img class="wide" src="img/pcb-circuit.jpg" alt="KiCad schematic of the two-regulator power supply">'],['The layout','I routed the traces on the top layer and used the bottom layer as a ground plane.']]},
+{id:'motorized-embosser',art:`<img src="img/embosser-card.jpg" alt="Green gears and a clear crank at the top of the embosser">`,figs:[['img/embosser.jpg','Finished embosser: a plywood housing with gears at the top driving a rod down to a pair of dies','The finished embosser'],['img/embosser-exploded.png','Exploded SolidWorks drawing of the embosser with numbered parts','Exploded view from the assembly drawing']],t:'Motorized embosser',s:'A motor-driven press that stamps patterns into foil.',k:T,c:[1],d:'Spring 2025',w:'Engineering Design I',tools:'SolidWorks, laser cutting, 3D printing',body:[['The project','We designed and built a machine that stamps aluminum foil three times in a row, with dies that can be swapped to change the pattern.'],['How it works','A 12 V motor turns a small gear that drives a larger one. A crank on the large gear pushes a rod up and down, pressing the top die into the bottom die.'],['The build','The housing is laser-cut plywood with interlocking joints, the gears and die guide are acrylic, and the dies are 3D printed. The assembly drawing covers 17 different parts.']]},
+{id:'stand-mixer-analysis',art:A.mixer,t:'Stand mixer teardown',s:'How a kitchen mixer turns motor speed into mixing, and what would break first.',k:T,c:[1],d:'Fall 2025',w:'ME 41 final project',tools:'SolidWorks motion analysis and FEA',body:[['The project','Our team of four took apart a consumer stand mixer and analyzed its belt drive, gearbox, planetary gears, and tilt mechanism to judge how well each part suits its job.'],['The drive','On the lowest setting the motor spins at about 6,000 rpm. A timing belt cuts that to roughly 810 rpm, and the gearbox brings it down to about 95 rpm, trading speed for torque.','<img class="wide" style="max-width:574px" src="img/mixer-gearbox.jpg" alt="Hands holding the opened gearbox with its two gears and bearing labeled">'],['The mixing pattern','The drawing at the top traces one tooth of the planet gear. The ring gear has 41 teeth and the planet has 13. Because those numbers share no common factor, the path takes 13 orbits to repeat, which spreads the mixing around the bowl.','<img class="wide" style="max-width:574px" src="img/mixer-planetary.jpg" alt="The ring gear, planet gear and carrier with labels">'],['What would break first','Under normal loads, we expect the drive to hold up. If the beaters jam, the plastic gears should fail before the motor does, which is safer and cheaper to repair. The button spring was the weakest metal part, with a worst-case fatigue safety factor of 0.65 to 0.9.','<img class="wide" style="max-width:574px" src="img/mixer-fea.png" alt="Simulated stress on the steel button shaft, highest at two narrow points">']]},
+{id:'desk-mobility-aid',art:A.desk,t:'Desk mobility aid',s:'A standing desk that doubles as walking support for a teacher.',k:T,c:[1],d:'Spring 2025',w:'Engineering Design I',tools:'SolidWorks, woodworking',body:[['The project','We designed a desk for a Somerville teacher to use as a mobility aid, shaping it around their feedback.']]},
+{id:'load-carrying-robot',art:A.robot,t:'Load-carrying robot',s:'A remote-operated robot that lifts, weighs, and places a payload.',k:T,c:[2],d:'Fall 2025',w:'Electronics and Controls I',tools:'DC motors, H-bridge, load cell',body:[['The project','The robot carries a 1 kg payload and places it to balance a seesaw against another robot. A load cell in the lifting arm weighs each payload.']]},
+{id:'connect-3',art:A.connect,t:'Connect 3',s:'',k:T,c:[2],d:'',w:'',body:[]},
+{id:'cookie-press-teardown',art:A.cookie,t:'Cookie press teardown',s:'Every part of a cookie press, measured and modeled.',k:T,c:[1],d:'Spring 2025',w:'Engineering Design I',tools:'SolidWorks',body:[['The project','We took apart a Wilton cookie press and rebuilt it in SolidWorks, with an exploded view, part drawings, and a bill of materials.']]},
+{id:'gambrel-truss',art:A.truss,t:'Gambrel truss',s:'Predicted forces, checked against a truss we built.',k:T,c:[1],d:'Fall 2024',w:'Mechanics I',tools:'MATLAB',body:[['The project','We designed and built a statically determinate truss, loaded it with 200 g at two different joints, and compared the measured support reactions with theory.']]},
+{id:'pull-up-bar-analysis',art:A.bar,t:'Pull-up bar analysis',s:'How much a steel bar bends, by hand and by simulation.',k:T,c:[1],d:'Fall 2024',w:'Mechanics I and Materials and Manufacturing I',tools:'SolidWorks Simulation',body:[['The project','We analyzed a steel pull-up bar loaded at its midpoint. We calculated the normal stress and deflection by hand, then compared them with a static finite element analysis in SolidWorks.']]},
+{id:'human-gait-analysis',art:A.gait,t:'Human gait analysis',s:'The forces in your ankle, knee, and hip as you take a step.',k:T,c:[1],d:'Spring 2025',w:'Mechanics II',tools:'MATLAB, motion capture',body:[['The project','We used motion-capture data to find the forces and moments at the ankle, knee, and hip while the foot is on the ground.'],['Method','We treated the leg as rigid links joined by pins and worked backward from its motion with inverse dynamics. We solved one instant first, then used MATLAB to cover the whole stance phase.']]}];
+
+const ORD=['remis-auralization','reverberation-chamber','additive-synth','sound-wave-simulation','bubble-bike','flora-filter','spinning-marble-maze','motorized-embosser','stand-mixer-analysis','load-carrying-robot','power-supply-board','desk-mobility-aid'];
+const rank=p=>ORD.includes(p.id)?ORD.indexOf(p.id):99;P.sort((a,b)=>rank(a)-rank(b));
+
+let cur=-1;
+const cards=()=>{$('grid').innerHTML=P.filter(p=>cur<0||p.c.includes(cur)).map(p=>`<a class="card${p.c.includes(0)?' a':''}" href="#${p.id}">${p.art}<h3>${p.t}</h3>${p.s?`<p>${p.s}</p>`:''}<small>${[p.k,p.d].filter(Boolean).join(', ')}</small></a>`).join('');
+$('fil').innerHTML=['All',...C].map((c,i)=>`<button type="button" data-i="${i-1}" aria-pressed="${i-1==cur}">${c}</button>`).join('')};
+$('fil').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;cards();$('fil').querySelector('[aria-pressed=true]').focus()}});
+cards();
+
+const wand=[[9,7.42],[12,5.82],[15,4.91],[19,4.22]];
+const chart=`<div role="img" aria-label="Air speed needed by wand diameter: ${wand.map(w=>w[0]+' mm, '+w[1]+' m/s').join('; ')}">${wand.map(w=>`<div class="row" style="margin-top:6px"><span>${w[0]} mm</span><i style="width:${w[1]/7.42*100}%">${w[1]} m/s</i></div>`).join('')}</div><p class="when">Simulated air speed needed to form a bubble, by wand diameter</p>`;
+const RT=[['Original room',1.57],['Ceiling panels',1.52],['Panels and absorption',.63]];
+const rt=`<div role="img" aria-label="Reverberation time: ${RT.map(w=>w[0]+', '+w[1].toFixed(1)+' seconds').join('; ')}">${RT.map(w=>`<div style="margin-top:10px">${w[0]}<div class="row" style="display:block"><i style="width:${w[1]/1.57*100}%">${w[1].toFixed(1)} s</i></div></div>`).join('')}</div><p class="when">Reverberation time at mid frequencies (T30, average of 500 Hz and 1 kHz), from the simulated impulse responses</p>`;
+const sec=([h,t,x])=>`<section><h2>${h}</h2><div class="txts"><p>${t}</p>${x=='rt'?rt:x=='chart'?chart:x||''}</div></section>`;
+const VER=[['original','Original room','The room as it is today.'],['ceiling','Ceiling panels','Angled panels: coral wood below, purple glass fiber on top.'],['treated','Panels and absorption','Curved panels, with absorptive surfaces shown in light purple.']];
+const player=`<div class="pane s"><div class="pic"><img id="p-img" alt=""></div><div class="ctl"><h2>Hear the difference</h2><p class="soft">Press play, then switch rooms while it plays. Headphones work best.</p>
+<div class="fil" id="p-clip" role="group" aria-label="Sound"><button type="button" data-c="vocal">Singer</button><button type="button" data-c="speaker">Loudspeakers</button></div>
+<div class="opts" id="p-ver" role="group" aria-label="Room">${VER.map((v,i)=>`<button type="button" data-v="${i}">${v[1]}</button>`).join('')}</div>
+<div class="tr"><button type="button" class="go" id="p-play">Play</button><input type="range" id="p-seek" min="0" max="1000" value="0" aria-label="Position in the clip"><span id="p-time">0:00</span></div><p id="p-cap" class="when" aria-live="polite"></p></div></div>`;
+let raf=0,au=[],stop=()=>{cancelAnimationFrame(raf);au.forEach(a=>a.pause());au=[]};
+const startPlayer=()=>{let v=0,c='vocal',on=false,drag=false;const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const paint=()=>{$('p-img').src=`img/remis-${VER[v][0]}.png`;$('p-img').alt='Cutaway model: '+VER[v][2];$('p-cap').textContent=VER[v][2];$('p-play').textContent=on?'Pause':'Play';
+document.querySelectorAll('#p-clip button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==c));document.querySelectorAll('#p-ver button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))};
+const tick=()=>{const a=au[v];if(!a)return;$('p-time').textContent=mmss(a.currentTime);if(!drag&&a.duration)$('p-seek').value=a.currentTime/a.duration*1000};
+const go=()=>au[v].play().catch(()=>{on=false;paint();$('p-cap').textContent='The audio did not start. Press play again.'});
+const load=()=>{stop();au=VER.map((x,i)=>{const a=new Audio(`audio/remis-${c}-${i+1}.mp3`);a.preload='auto';a.ontimeupdate=()=>{if(a==au[v])tick()};a.onended=()=>{if(a==au[v]){on=false;a.currentTime=0;paint();tick()}};return a})};
+$('p-clip').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.c==c)return;c=b.dataset.c;load();tick();$('p-seek').value=0;paint();if(on)go()};
+$('p-ver').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v==v)return;const o=au[v];v=+b.dataset.v;au[v].currentTime=o.currentTime;if(on)go();o.pause();paint()};
+$('p-play').onclick=()=>{on=!on;on?go():au[v].pause();paint()};
+$('p-seek').oninput=e=>{drag=true;const a=au[v];if(a.duration)a.currentTime=e.target.value/1000*a.duration};$('p-seek').onchange=()=>{drag=false};
+load();paint()};
+// Port of the MATLAB solver: 1D wave equation, 200 points, fixed ends
+const waveRun=(C,times)=>{const N=200,L=10,c=3,dx=L/(N-1),dt=C*dx/c,K=c*c/dx/dx,F=()=>new Float64Array(N);
+const u0=F().map((_,i)=>Math.exp(-((i*dx-L/4)**2)/.5));
+const D=u=>{const d=F();for(let i=1;i<N-1;i++)d[i]=K*(u[i+1]-2*u[i]+u[i-1]);return d};
+const add=(a,b,k)=>{const o=F();for(let i=1;i<N-1;i++)o[i]=a[i]+k*b[i];return o};
+const S={fd:[u0,u0],euler:[u0,F()],heun:[u0,F()],rk4:[u0,F()]};
+const step={fd:([p,u],n)=>{if(n<2)return[p,u];const o=F(),r=C*C;for(let i=1;i<N-1;i++)o[i]=2*u[i]-p[i]+r*(u[i+1]-2*u[i]+u[i-1]);return[u,o]},
+euler:([u,v])=>[add(u,v,dt),add(v,D(u),dt)],
+heun:([u,v])=>{const d=D(u),a=add(u,v,dt),b=add(v,d,dt);return[add(add(u,v,dt/2),b,dt/2),add(add(v,d,dt/2),D(a),dt/2)]},
+rk4:([u,v])=>{const k1=D(u),v2=add(v,k1,dt/2),k2=D(add(u,v,dt/2)),v3=add(v,k2,dt/2),k3=D(add(u,v2,dt/2)),v4=add(v,k3,dt),k4=D(add(u,v3,dt)),a=F(),b=F();
+for(let i=1;i<N-1;i++){a[i]=u[i]+dt/6*(v[i]+2*v2[i]+2*v3[i]+v4[i]);b[i]=v[i]+dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i])}return[a,b]}};
+const out=[];let n=0;for(const t of times){const to=Math.round(t/dt);while(n<to){n++;for(const m in S)S[m]=step[m](S[m],n)}
+const f={fd:S.fd[1],euler:S.euler[0],heun:S.heun[0],rk4:S.rk4[0],err:{}};for(const m of['euler','heun','rk4']){let e=0,big=0;for(let i=0;i<N;i++){e=Math.max(e,Math.abs(f[m][i]-f.fd[i]));big=Math.max(big,Math.abs(f[m][i]))}f.err[m]=big<=1e10?e:Infinity}out.push(f)}
+return{u0,frames:out}};
+const MET=[['fd','Finite difference','#f3a58a',7,''],['rk4','RK4','var(--ink)',2,''],['heun','Heun','#8a6fd1',1.8,'7 5'],['euler','Euler','#c9bdb6',1,'']];
+const wavePane=`<div class="pane s"><svg id="w-plot" viewBox="0 0 800 460" role="img" aria-label="Wave height along a 10 meter tube for each method"><g stroke="var(--line)">${[-1,0,1].map(y=>`<path d="M0 ${230-y*115}H800"/>`).join('')}</g><path id="w-init" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="2 6"/>${[3,0,2,1].map(i=>`<path id="w-${MET[i][0]}" fill="none" stroke="${MET[i][2]}" stroke-width="${MET[i][3]}" stroke-dasharray="${MET[i][4]}" stroke-linejoin="round"/>`).join('')}<g font-family="Figtree,sans-serif" font-size="17" fill="var(--soft)"><text x="12" y="448">0 m</text><text x="788" y="448" text-anchor="end">10 m</text><text x="208" y="102" text-anchor="middle" stroke="var(--tint)" stroke-width="6" paint-order="stroke">Starting pulse</text></g></svg>
+<div class="ctl"><h2>Try it</h2><p class="soft">Press play to send the pulse. Then raise the step size and see which methods survive.</p>
+<div class="opts m" id="w-met" role="group" aria-label="Methods shown">${MET.map(m=>`<button type="button" data-m="${m[0]}" aria-pressed="true"><i style="background:${m[2]}"></i>${m[1]}<span id="e-${m[0]}"></span></button>`).join('')}</div>
+<label class="rg" for="w-c">Step size (Courant number)<b id="w-cv"></b><input type="range" id="w-c" min="0.1" max="1" step="0.01" value="0.3"></label>
+<div class="tr"><button type="button" class="go" id="w-play">Play</button><input type="range" id="w-t" min="0" max="150" value="45" aria-label="Time in seconds"><span id="w-tv"></span></div><p class="when">Wave speed is slowed to 3 m/s so the motion is easy to follow. Differences are measured against finite difference.</p></div></div>`;
+const startWave=()=>{const T=[...Array(151)].map((_,i)=>i/30);let R,k=45,on=false,last=0;const off=new Set;
+const line=u=>{let d='';for(let i=0;i<200;i++)d+=(i?'L':'M')+(i*800/199).toFixed(1)+' '+(230-115*Math.max(-5,Math.min(5,u[i]))).toFixed(1);return d};
+const draw=()=>{const f=R.frames[k];for(const m of MET){$('w-'+m[0]).setAttribute('d',off.has(m[0])?'':line(f[m[0]]));$('e-'+m[0]).textContent=m[0]=='fd'?'reference':f.err[m[0]]>1?'blows up':'off by '+f.err[m[0]].toFixed(4)}
+$('w-t').value=k;$('w-tv').textContent=T[k].toFixed(1)+' s';$('w-play').textContent=on?'Pause':'Play'};
+const calc=()=>{const C=+$('w-c').value;R=waveRun(C,T);$('w-cv').textContent=C.toFixed(2);$('w-init').setAttribute('d',line(R.u0));draw()};
+const loop=t=>{if(!on||!$('w-t'))return;if(t-last>33){last=t;k++;if(k>=150){k=150;on=false}draw()}if(on)raf=requestAnimationFrame(loop)};
+$('w-c').oninput=calc;$('w-t').oninput=e=>{on=false;k=+e.target.value;draw()};
+$('w-play').onclick=()=>{on=!on;if(on&&k>=150)k=0;draw();if(on)raf=requestAnimationFrame(loop)};
+$('w-met').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;off.has(m)?off.delete(m):off.add(m);b.setAttribute('aria-pressed',!off.has(m));draw()};calc()};
+// Additive synth rebuilt from the two Max/MSP patches: 14 harmonics, each with level (dB), phase (degrees) and envelope
+const PATCH={sax:{name:'Saxophone',gain:2.4,db:[-21,-25,-28,-37,-50,-48,-41,-39,-43,-44,-48,-56,-55,-56],ph:[180,180,0,0,0,170,180,0,180,170,215,190,0,180],env:()=>[[0,0],[.07,1],[.17,.7],[.92,.7],[1,0]]},
+wah:{name:'Wah',gain:1,db:[-18,-18,-23,-25,-21,-23,-25,-25,-28,-24,-25,-23,-23,-26],ph:[0,0,0,0,0,0,0,180,180,180,180,180,180,180],env:n=>n<7?[[0,.2],[.4,.45],[.7,.75],[.94,1],[1,0]]:[[0,1],[.25,.68],[.48,.46],[.75,.2],[1,.03]]}};
+const LEN={sax:1.6,wah:2.2};
+const playNote=(ac,out,patch,f,muted,hold)=>{const p=PATCH[patch],t=ac.currentTime+.01,g=ac.createGain(),os=[];g.gain.value=p.gain;g.connect(out);
+p.db.forEach((db,n)=>{if(muted.has(n)||f*(n+1)>ac.sampleRate/2)return;const o=ac.createOscillator(),a=ac.createGain(),r=p.ph[n]*Math.PI/180,L=LEN[patch],v=10**(db/20);
+o.setPeriodicWave(ac.createPeriodicWave(new Float32Array([0,Math.sin(r)]),new Float32Array([0,Math.cos(r)]),{disableNormalization:true}));o.frequency.value=f*(n+1);
+a.gain.setValueAtTime(0,t);let e=p.env(n);if(hold)e=e.slice(0,3);for(const[x,y]of e)a.gain.linearRampToValueAtTime(v*y,t+Math.max(.012,x*L));if(!hold)a.gain.linearRampToValueAtTime(0,t+L+.03);
+o.connect(a).connect(g);o.start(t);if(!hold)o.stop(t+L+.06);os.push([o,a])});
+return()=>{const n=ac.currentTime;g.gain.setValueAtTime(p.gain,n);g.gain.linearRampToValueAtTime(0,n+.09);os.forEach(([o])=>{try{o.stop(n+.12)}catch(e){}})}};
+const KEYS=[...Array(20)].map((_,i)=>53+i),NN=['C','C sharp','D','E flat','E','F','F sharp','G','A flat','A','B flat','B'],isB=m=>[1,3,6,8,10].includes(m%12);
+const synthPane=(()=>{let w=0;const total=KEYS.filter(m=>!isB(m)).length;return`<div class="pane"><div class="ctl"><h2>Play it</h2><p class="soft">Hold a key to play. Switch patches, or turn harmonics off to hear what each one adds.</p>
+<div class="fil" id="s-patch" role="group" aria-label="Patch"><button type="button" data-p="sax">Saxophone</button><button type="button" data-p="wah">Wah</button></div><div class="hs" id="s-h" role="group" aria-label="Harmonics"></div>
+<div class="keys" id="s-k" role="group" aria-label="Keyboard">${KEYS.map(m=>{const b=isB(m);if(!b)w++;return`<button type="button" class="${b?'b':'k'}" data-m="${m}" aria-label="${NN[m%12]} ${Math.floor(m/12)-1}"${b?` style="left:${w/total*100}%"`:''}></button>`}).join('')}</div>
+<p class="soft sm">Rebuilt in the browser from the levels, phases, and envelope shapes in our Max patches. Note lengths are approximate.</p></div></div>`})();
+let synthOff=()=>{};
+const startSynth=()=>{let p='sax',ac,out,cur=null,key=null;const muted=new Set;
+const paint=()=>{document.querySelectorAll('#s-patch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==p));
+$('s-h').innerHTML=PATCH[p].db.map((d,n)=>`<button type="button" data-n="${n}" aria-pressed="${!muted.has(n)}" aria-label="Harmonic ${n+1}, ${d} decibels"><svg viewBox="0 0 60 46" preserveAspectRatio="none" aria-hidden="true"><path d="M${PATCH[p].env(n).map(([x,y])=>(5+x*50)+' '+(43-y*(d+62)/44*38).toFixed(1)).join('L')}" fill="none" stroke="${n<7?'#e8744f':'#9a82da'}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>${n+1}</button>`).join('')};
+const off=()=>{if(cur)cur();cur=null;if(key)key.classList.remove('on');key=null};
+const on=(b,hold)=>{off();if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination)}ac.resume();key=b;b.classList.add('on');cur=playNote(ac,out,p,440*2**((b.dataset.m-69)/12),muted,hold&&p=='sax');if(!hold)setTimeout(()=>b.classList.remove('on'),300)};
+$('s-patch').onclick=e=>{const b=e.target.closest('button');if(b){off();p=b.dataset.p;paint()}};
+$('s-h').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;muted.has(n)?muted.delete(n):muted.add(n);b.setAttribute('aria-pressed',!muted.has(n))};
+const K=$('s-k');let down=false;K.onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();if(b.hasPointerCapture&&b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId);down=true;on(b,true)};
+K.onpointermove=e=>{if(!down)return;const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('#s-k button');if(b&&b!=key)on(b,true)};
+K.onpointerup=K.onpointercancel=K.onpointerleave=()=>{down=false;off()};K.onclick=e=>{if(e.detail===0)on(e.target.closest('button'),false)};
+synthOff=()=>{off();if(ac)ac.close();synthOff=()=>{}};paint()};
+const show=p=>{const n=P[(P.indexOf(p)+1)%P.length];
+const top=p.synth?synthPane:p.wave?wavePane:p.player?player:p.figs?`<div class="figs"${p.cols?` style="--c:${p.cols}"`:''}>${p.figs.map(g=>`<figure>${g[0].endsWith('mp4')?`<video src="${g[0]}" poster="img/maze-poster.jpg" controls playsinline preload="metadata"></video>`:`<img src="${g[0]}" alt="${g[1]}">`}<figcaption>${g[2]}</figcaption></figure>`).join('')}</div>`:`<div class="big${p.c.includes(0)?' a':''}">${p.art}</div>`;
+$('proj').innerHTML=`<div class="w"><div class="ph"><a href="#projects">All projects</a><h1>${p.t}</h1>${p.s?`<p>${p.s}</p>`:''}<dl class="facts">${[['Type',p.k],['Course',p.w],['Date',p.d],['Tools',p.tools]].filter(f=>f[1]).map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl></div>${top}</div><div class="w"><div class="body">${p.body.map(sec).join('')}${p.nums?`<section><h2>Prototype 1 results</h2><div class="nums">${p.nums.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div></section>`:''}${(p.after||[]).map(sec).join('')}</div></div><div class="w next"><span class="soft">Next project</span><a href="#${n.id}">${n.t}</a></div>`};
+const route=first=>{const h=location.hash.slice(1),p=P.find(x=>x.id==h),v=p?'project':h=='about'||h=='resume'?h:'home';
+for(const x of['home','project','about','resume'])$('v-'+x).hidden=x!=v;
+stop();synthOff();if(p){show(p);if(p.synth)startSynth();if(p.player)startPlayer();if(p.wave)startWave()}
+document.querySelectorAll('.top nav a').forEach(a=>{const on=a.hash=='#'+h||p&&a.hash=='#projects';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+document.title=(p?p.t+', ':v=='about'?'About, ':v=='resume'?'Resume, ':'')+'Ani Gregori Asadourian';
+if(h=='projects')$('projects').scrollIntoView();else if(first!==true||v!='home')scrollTo(0,0)};
+addEventListener('hashchange',route);route(true);
+
+// Hall: 2D specular ray tracing inside a cross-section
+const H=[[0,392],[0,120],[210,52],[430,96],[640,40],[850,84],[1050,34],[1200,60],[1200,262],[480,418],[330,418],[330,392]];
+$('hall').setAttribute('points',H.join(' '));
+$('seats').innerHTML=[...Array(15)].map((_,i)=>{const x=520+i*44,y=418-(x-480)*156/720;return`<path d="M${x} ${y+6}v-24q0-6 6-6h3q5 0 5 6v12h13v12z"/>`}).join('');
+const W=H.map((a,i)=>[a,H[(i+1)%H.length]]);
+const inside=(x,y)=>W.reduce((r,[a,b])=>(a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]?!r:r,false);
+let S=[190,330];
+const trace=()=>{const seg=[[],[],[],[],[]];
+for(let i=0;i<28;i++){const th=(i+.5)*Math.PI/14;let x=S[0],y=S[1],dx=Math.cos(th),dy=Math.sin(th);
+for(let b=0;b<5;b++){let best=1e9,hit=null;for(const[a,c]of W){const ex=c[0]-a[0],ey=c[1]-a[1],D=dx*ey-dy*ex;if(Math.abs(D)<1e-9)continue;const t=((a[0]-x)*ey-(a[1]-y)*ex)/D,u=((a[0]-x)*dy-(a[1]-y)*dx)/D;if(t>1e-4&&u>=0&&u<=1&&t<best){best=t;hit=[ex,ey]}}
+if(!hit)break;const nx=x+dx*best,ny=y+dy*best;seg[b].push(`M${x.toFixed(1)} ${y.toFixed(1)}L${nx.toFixed(1)} ${ny.toFixed(1)}`);
+const L=hit[0]**2+hit[1]**2,k=2*(dx*hit[0]+dy*hit[1])/L;dx=k*hit[0]-dx;dy=k*hit[1]-dy;x=nx+dx*.01;y=ny+dy*.01}}
+$('rays').innerHTML=[4,3,2,1,0].map(b=>[seg[b],b]).map(([s,b])=>`<path d="${s.join('')}" ${b?'style="stroke:var(--lav)"':''} opacity="${[1,.95,.6,.35,.2][b]}"/>`).join('');
+$('src').setAttribute('transform',`translate(${S})`)};
+const move=(x,y)=>{if(inside(x,y)&&x>12&&x<1188){S=[x,y];trace()}};
+$('room').addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('room').getScreenCTM().inverse());move(p.x,p.y)});
+$('room').addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(d){e.preventDefault();move(S[0]+d[0],S[1]+d[1])}});
+trace();
+}
+</script></body></html>
