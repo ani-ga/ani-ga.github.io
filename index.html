@@ -37,7 +37,7 @@ button{font:500 16px Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
 <section class="w hero"><div><h1>Mechanical engineer and musician, working in acoustics</h1><p class="soft">I'm graduating from Tufts in May 2027 and looking for roles in architectural acoustics, audio, and mechanical engineering.</p></div>
 <div><svg id="room" viewBox="0 20 1200 410" tabindex="0" role="application" aria-label="Concert hall cross-section with sound rays. Use arrow keys to move the sound source.">
 <g id="rays" fill="none" stroke="#e8744f"></g><polygon id="hall" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><g id="seats" fill="var(--ink)"></g><circle id="src" r="13" fill="#e8744f" stroke="var(--bg)" stroke-width="3"/></svg>
-<p class="soft sm" style="margin-top:10px">Orange is direct sound and purple is reflections. Click in the hall to move the source.</p></div></section>
+<p class="soft sm" style="margin-top:10px">Orange is direct sound and purple is reflections. Move your mouse through the hall, or tap it, to move the source.</p></div></section>
 
 <style>
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 28px;margin-bottom:24px}
@@ -262,7 +262,9 @@ const L=hit[0]**2+hit[1]**2,k=2*(dx*hit[0]+dy*hit[1])/L;dx=k*hit[0]-dx;dy=k*hit[
 $('rays').innerHTML=[4,3,2,1,0].map(b=>[seg[b],b]).map(([s,b])=>`<path d="${s.join('')}" ${b?'style="stroke:var(--lav)"':''} opacity="${[1,.95,.6,.35,.2][b]}"/>`).join('');
 $('src').setAttribute('transform',`translate(${S})`)};
 const move=(x,y)=>{if(inside(x,y)&&x>12&&x<1188){S=[x,y];trace()}};
-$('room').addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('room').getScreenCTM().inverse());move(p.x,p.y)});
+const follow=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('room').getScreenCTM().inverse());move(p.x,p.y)};
+$('room').addEventListener('click',follow);
+let next=null;$('room').addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;if(!next)requestAnimationFrame(()=>{follow(next);next=null});next=e});
 $('room').addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(d){e.preventDefault();move(S[0]+d[0],S[1]+d[1])}});
 trace();
 }
