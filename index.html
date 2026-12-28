@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Ani Gregori Asadourian</title>
 <meta name="claude:search" content="Engineering portfolio website for a mechanical engineering and acoustics student at Tufts. Visitors filter projects, open project pages, compare room acoustics by ear, play a browser synth, run a sound wave simulation, see robotics builds, and read an about page and resume. Minimal white layout with a coral accent. Also: personal site, student portfolio.">
+<!-- Draft: keeps search engines away. Delete the next line when you start applying. -->
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -247,7 +249,7 @@ addEventListener('hashchange',route);route(true);
 // Hall: 2D specular ray tracing inside a cross-section
 const H=[[0,392],[0,120],[210,52],[430,96],[640,40],[850,84],[1050,34],[1200,60],[1200,262],[480,418],[330,418],[330,392]];
 $('hall').setAttribute('points',H.join(' '));
-$('seats').innerHTML=[...Array(15)].map((_,i)=>{const x=520+i*44,y=418-(x-480)*156/720;return`<path d="M${x} ${y+6}v-24q0-6 6-6h3q5 0 5 6v12h13v12z"/>`}).join('');
+$('seats').innerHTML=[...Array(15)].map((_,i)=>{const x=520+i*44,y=418-(x-480)*156/720;return`<path d="M${x+27} ${y+6}v-24q0-6-6-6h-3q-5 0-5 6v12h-13v12z"/>`}).join('');
 const W=H.map((a,i)=>[a,H[(i+1)%H.length]]);
 const inside=(x,y)=>W.reduce((r,[a,b])=>(a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]?!r:r,false);
 let S=[190,330];
